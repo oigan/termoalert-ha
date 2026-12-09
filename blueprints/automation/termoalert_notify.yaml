@@ -1,0 +1,38 @@
+blueprint:
+  name: TermoAlert — notificare avarie nouă
+  description: >
+    Trimite o notificare când apare o avarie nouă într-o zonă TermoAlert
+    monitorizată. Se declanșează pe binary_sensor-ul „Avarie în zonă" al locației.
+  domain: automation
+  input:
+    avarie_sensor:
+      name: Senzor avarie (locație)
+      description: binary_sensor-ul „Avarie în zonă" al locației monitorizate.
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+              integration: termoalert
+    notify_target:
+      name: Serviciu de notificare
+      description: ex. notify.mobile_app_telefonul_meu
+      selector:
+        text:
+mode: queued
+max: 10
+trigger:
+  - platform: state
+    entity_id: !input avarie_sensor
+    to: "on"
+action:
+  - variables:
+      attrs: "{{ state_attr(trigger.entity_id, 'avarii') or [] }}"
+      first: "{{ attrs[0] if attrs | count > 0 else {} }}"
+      loc: "{{ state_attr(trigger.entity_id, 'pt_name') }}"
+  - service: "{{ notify_target }}"
+    data:
+      title: "⚠️ Avarie TermoAlert{{ ' — PT ' ~ loc if loc else '' }}"
+      message: >-
+        {{ first.get('title', 'Avarie nouă în zona ta') }}
+        {%- if first.get('blocks_affected') %} · {{ first.blocks_affected }} blocuri{% endif %}
+        {%- if first.get('eta') and 'N/A' not in (first.eta | string) %} · est. {{ first.eta }}{% endif %}

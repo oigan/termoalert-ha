@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TermoAlert — conectare",
+        "description": "Introdu cheia API pentru serviciul TermoAlert (CMTEB).",
+        "data": {
+          "api_key": "Cheie API (apikey)",
+          "base_url": "URL API",
+          "api_key_header": "Nume header pentru cheie"
+        }
+      },
+      "location": {
+        "title": "Adaugă o locație",
+        "description": "Scrie doar numele străzii (fără „Strada/Aleea”, ex: unir).",
+        "data": {
+          "name": "Nume locație (ex: Acasa)",
+          "street": "Stradă"
+        }
+      },
+      "pick_pt": {
+        "title": "Alege punctul termic",
+        "description": "Puncte termice găsite pentru „{street}”.",
+        "data": {
+          "pt_id": "Punct termic",
+          "pt_name": "Nume PT (opțional, dacă îl introduci manual)",
+          "sector": "Sector (opțional)"
+        }
+      },
+      "pick_street": {
+        "title": "Alege strada",
+        "data": {
+          "street": "Stradă"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nu mă pot conecta la API.",
+      "invalid_auth": "Cheia API a fost respinsă (401).",
+      "no_points": "Nu am găsit niciun punct termic pentru strada respectivă.",
+      "no_street": "Nu am găsit strada. Scrie doar numele (fără „Strada/Aleea”)."
+    },
+    "abort": {
+      "already_configured": "TermoAlert este deja configurat.",
+      "no_points": "Strada nu are puncte termice asociate."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TermoAlert",
+        "menu_options": {
+          "settings": "Setări (interval polling)",
+          "add_location": "Adaugă o locație",
+          "remove_location": "Șterge locații"
+        }
+      },
+      "settings": {
+        "title": "Setări",
+        "data": {
+          "scan_interval": "Interval actualizare (minute)"
+        }
+      },
+      "add_location": {
+        "title": "Adaugă o locație",
+        "description": "Scrie doar numele străzii (fără „Strada/Aleea”, ex: unir).",
+        "data": {
+          "name": "Nume locație",
+          "street": "Stradă"
+        }
+      },
+      "pick_pt": {
+        "title": "Alege punctul termic",
+        "description": "Puncte termice găsite pentru „{street}”.",
+        "data": {
+          "pt_id": "Punct termic",
+          "pt_name": "Nume PT (opțional)",
+          "sector": "Sector (opțional)"
+        }
+      },
+      "remove_location": {
+        "title": "Șterge locații",
+        "data": {
+          "remove": "Locații de șters"
+        }
+      },
+      "pick_street": {
+        "title": "Alege strada",
+        "data": {
+          "street": "Stradă"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "functionare_normala": {
+        "name": "Funcționare normală"
+      },
+      "imobile_deficitare": {
+        "name": "Imobile deficitare"
+      },
+      "imobile_oprite": {
+        "name": "Imobile oprite"
+      },
+      "numar_avarii": {
+        "name": "Număr avarii"
+      },
+      "next_remediere": {
+        "name": "Estimare remediere"
+      },
+      "avarii_urmarite": {
+        "name": "Avarii urmărite"
+      }
+    },
+    "binary_sensor": {
+      "avarie": {
+        "name": "Avarie în zonă"
+      },
+      "status_incalzire": {
+        "name": "Încălzire afectată"
+      },
+      "status_apa_calda": {
+        "name": "Apă caldă afectată"
+      }
+    }
+  }
+}

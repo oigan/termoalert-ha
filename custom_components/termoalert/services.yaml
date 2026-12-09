@@ -1,0 +1,33 @@
+follow_avarie:
+  name: Urmărește avaria
+  description: >
+    Adaugă o avarie la lista urmărită. Când se rezolvă, se emite evenimentul
+    termoalert_followed_resolved (automatizează o notificare pe el).
+  fields:
+    avarie_id:
+      name: ID avarie
+      description: Identificatorul avariei (din atributul `avarii` al senzorului).
+      required: true
+      example: "14c3add5-356f-4262-9b3b-08f95015ac3d"
+      selector:
+        text:
+    title:
+      name: Titlu
+      description: Titlu afișat (opțional).
+      selector:
+        text:
+    location:
+      name: Locație
+      description: Numele locației (opțional).
+      selector:
+        text:
+
+unfollow_avarie:
+  name: Nu mai urmări avaria
+  description: Scoate o avarie din lista urmărită.
+  fields:
+    avarie_id:
+      name: ID avarie
+      required: true
+      selector:
+        text:

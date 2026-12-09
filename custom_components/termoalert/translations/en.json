@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TermoAlert — connect",
+        "description": "Enter the API key for the CMTEB TermoAlert service.",
+        "data": {
+          "api_key": "API key (apikey)",
+          "base_url": "API URL",
+          "api_key_header": "API key header name"
+        }
+      },
+      "location": {
+        "title": "Add a location",
+        "description": "Type only the street name (no \"Strada/Aleea\", e.g. unir).",
+        "data": {
+          "name": "Location name (e.g. Home)",
+          "street": "Street"
+        }
+      },
+      "pick_pt": {
+        "title": "Choose the heating point",
+        "description": "Heating points found for \"{street}\".",
+        "data": {
+          "pt_id": "Heating point",
+          "pt_name": "PT name (optional, if entered manually)",
+          "sector": "Sector (optional)"
+        }
+      },
+      "pick_street": {
+        "title": "Choose the street",
+        "data": {
+          "street": "Street"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the API.",
+      "invalid_auth": "API key rejected (401).",
+      "no_points": "No heating point found for that street.",
+      "no_street": "Street not found. Type only the name (no \"Strada/Aleea\")."
+    },
+    "abort": {
+      "already_configured": "TermoAlert is already configured.",
+      "no_points": "That street has no heating points."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TermoAlert",
+        "menu_options": {
+          "settings": "Settings (polling interval)",
+          "add_location": "Add a location",
+          "remove_location": "Remove locations"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "data": {
+          "scan_interval": "Update interval (minutes)"
+        }
+      },
+      "add_location": {
+        "title": "Add a location",
+        "description": "Type only the street name (no \"Strada/Aleea\", e.g. unir).",
+        "data": {
+          "name": "Location name",
+          "street": "Street"
+        }
+      },
+      "pick_pt": {
+        "title": "Choose the heating point",
+        "description": "Heating points found for \"{street}\".",
+        "data": {
+          "pt_id": "Heating point",
+          "pt_name": "PT name (optional)",
+          "sector": "Sector (optional)"
+        }
+      },
+      "remove_location": {
+        "title": "Remove locations",
+        "data": {
+          "remove": "Locations to remove"
+        }
+      },
+      "pick_street": {
+        "title": "Choose the street",
+        "data": {
+          "street": "Street"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "functionare_normala": {
+        "name": "Normal operation"
+      },
+      "imobile_deficitare": {
+        "name": "Buildings with deficit"
+      },
+      "imobile_oprite": {
+        "name": "Buildings shut off"
+      },
+      "numar_avarii": {
+        "name": "Outage count"
+      },
+      "next_remediere": {
+        "name": "Estimated repair"
+      },
+      "avarii_urmarite": {
+        "name": "Followed outages"
+      }
+    },
+    "binary_sensor": {
+      "avarie": {
+        "name": "Outage in area"
+      },
+      "status_incalzire": {
+        "name": "Heating affected"
+      },
+      "status_apa_calda": {
+        "name": "Hot water affected"
+      }
+    }
+  }
+}
