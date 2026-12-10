@@ -4,7 +4,7 @@
  *  Auto-detects TermoAlert entities; no config required.
  *  Options: { system_position: 'bottom'|'top'|'hidden', system, locations }
  */
-const VERSION = "0.4.0";
+const VERSION = "0.4.2";
 
 const CSS = `
 :host{ --ta-red:#e23b3b; --ta-amber:#f5a623; --ta-green:#27c08a;
@@ -94,12 +94,16 @@ const CSS = `
 .sys-row{ display:flex; align-items:center; gap:16px; }
 .ring{ --p:0; width:74px;height:74px;flex:0 0 74px; border-radius:50%; position:relative;
   background:conic-gradient(#fff calc(var(--p)*1%), rgba(255,255,255,.22) 0);
-  -webkit-mask:radial-gradient(farthest-side,transparent 62%,#000 63%);
-          mask:radial-gradient(farthest-side,transparent 62%,#000 63%); }
+  -webkit-mask:radial-gradient(farthest-side,transparent 78%,#000 79%);
+          mask:radial-gradient(farthest-side,transparent 78%,#000 79%); }
 .ringwrap{ position:relative; width:74px;height:74px;flex:0 0 74px; }
 .ringc{ position:absolute; inset:0; display:grid; place-items:center; text-align:center; }
-.ringc b{ font-size:19px; font-weight:800; line-height:1; }
-.ringc small{ font-size:8.5px; opacity:.85; letter-spacing:.02em; }
+.ringc > div{ display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:2px; line-height:1; }
+.ringc b{ display:block; font-size:16px; font-weight:800; line-height:1;
+  font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ringc small{ display:block; font-size:8.5px; line-height:1; white-space:nowrap;
+  opacity:.85; letter-spacing:.02em; }
 .sstats{ display:flex; gap:10px; flex:1; }
 .sstat{ flex:1; background:rgba(255,255,255,.14); border-radius:12px; padding:9px 11px; }
 .sstat .k{ font-size:11px; opacity:.85; }
@@ -277,7 +281,7 @@ class TermoAlertCard extends HTMLElement {
       <div class="sys-h"><span>Situația generală · București</span></div>
       <div class="sys-row">
         <div class="ringwrap"><div class="ring" style="--p:${nP??0}"></div>
-          <div class="ringc"><div><b>${nP!=null?Math.round(nP):"–"}%</b><br><small>normal</small></div></div></div>
+          <div class="ringc"><div><b>${nP!=null?Math.round(nP):"–"}%</b><small>normal</small></div></div></div>
         <div class="sstats">
           <div class="sstat"><div class="k">Deficitare</div><div class="v">${dP!=null?dP+"%":"–"}</div>
             ${dA.count!=null?`<div class="sub">${dA.count}${dA.total?"/"+dA.total:""}${bd(dA)?" · "+bd(dA):""}</div>`:""}</div>

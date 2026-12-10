@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TermoAlert percentage layout regression</title>
+<!-- Serve the repository root with python -m http.server, then open
+     /tests/percentage-layout.html. This uses controlled frontend-only data. -->
+<pre id="result">Running…</pre>
+<script src="../termoalert-card/termoalert-card.js"></script>
+<script src="percentage-layout.browser.js"></script>
+<script>
+  const result = runTermoAlertPercentageLayoutRegression();
+  document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+  document.documentElement.dataset.testsPassed = String(result.passed);
+  if (!result.passed) throw new Error('TermoAlert percentage layout regression');
+</script>

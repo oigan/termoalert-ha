@@ -59,6 +59,14 @@ Add the repository to HACS as a **Dashboard** too (or install manually):
 
 ---
 
+### Integration icon
+
+On Home Assistant 2026.3 and newer, the integration ships its own icon in
+`custom_components/termoalert/brand/` (`icon.png` and `icon@2x.png`). No separate
+Home Assistant brands pull request is needed. After an update first adds this
+directory, restart Home Assistant Core so its cached integration metadata can
+discover the brand assets.
+
 ## Configuration
 
 1. **API key** — enter the CMTEB service API key (the API URL and header are
